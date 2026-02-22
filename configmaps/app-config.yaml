@@ -1,0 +1,39 @@
+# Application ConfigMap with various configuration data
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: default
+  labels:
+    app: myapp
+data:
+  # Simple key-value pairs
+  APP_ENV: production
+  LOG_LEVEL: info
+  MAX_CONNECTIONS: "100"
+  
+  # Multi-line configuration file
+  config.json: |
+    {
+      "database": {
+        "host": "localhost",
+        "port": 5432,
+        "name": "myapp"
+      },
+      "cache": {
+        "enabled": true,
+        "ttl": 3600
+      }
+    }
+  
+  # Nginx configuration
+  nginx.conf: |
+    server {
+      listen 80;
+      server_name localhost;
+      
+      location / {
+        root /usr/share/nginx/html;
+        index index.html;
+      }
+    }
